@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios'; // Don't forget to import axios!
+import { BASE_URL } from '../api';
 
 const Login = () => {
     const [password, setPassword] = useState('');
@@ -16,7 +17,7 @@ const Login = () => {
         try {
             // 1. ASK THE SERVER: "Is this password valid?"
             await axios.post(
-                'http://localhost:5000/api/people/verify',
+                `${BASE_URL}/api/people/verify`,
                 {}, // Empty body
                 { headers: { 'admin-token': password } } // Send password in header
             );

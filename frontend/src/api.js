@@ -1,0 +1,1 @@
+export const BASE_URL = "https://iks-backend-6g7l.onrender.com"; 

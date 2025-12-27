@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import TeamCard from '../components/TeamCard';
+import { BASE_URL } from '../api';
 
 const People = () => {
     const [people, setPeople] = useState([]);
@@ -9,7 +10,7 @@ const People = () => {
     useEffect(() => {
         const fetchTeam = async () => {
             try {
-                const res = await axios.get('http://localhost:5000/api/people');
+                const res = await axios.get(`${BASE_URL}/api/people`);
                 setPeople(res.data);
             } catch (err) {
                 console.error(err);

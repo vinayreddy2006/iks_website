@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { BASE_URL } from '../api';
 
 const AddPersonForm = () => {
     const [formData, setFormData] = useState({
@@ -66,7 +67,7 @@ const AddPersonForm = () => {
             };
 
             // 4. Send the request with the config
-            await axios.post('http://localhost:5000/api/people', payload, config);
+            await axios.post(`${BASE_URL}/api/people`, payload, config);
 
             setMessage('Success: Member added!');
             setFormData({ name: '', role: '', emailInput: '', emails: [], image: '', priority: 10 });
